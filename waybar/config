@@ -1,23 +1,33 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 15,
+    "height": 5,
 
     "modules-left": [
-        "sway/workspaces"],
+        "sway/workspaces"
+    ],
 
     "modules-center": [
         "tray",
         "clock"
-],
+    ],
+
     "modules-right": [
         "sway/language",
         "pulseaudio",
         "cpu",
         "memory",
+        "custom/disk",
         "battery",
-        "custom/wifi"      
+        "custom/wifi"
     ],
+
+    "custom/disk": {
+        "exec": "~/.config/waybar/scripts/disk.sh",
+        "return-type": "json",
+        "interval": 30,
+        "tooltip": true
+    },
 
     "sway/language": {
         "format": "{short}",
@@ -32,12 +42,15 @@
             "default": ""
         }
     },
-"clock": {
+    "clock": {
     "format": "{:%H:%M}",
     "timezone": "Europe/London",
+    "tooltip": true,
+    "tooltip-format": "{:%A, %d %B %Y}"
 },
+
     "pulseaudio": {
-        "format": "VOLUME:{volume}%",
+        "format": "VOL:{volume}%",
         "format-muted": "VOLUME: muted"
     },
 
@@ -45,20 +58,23 @@
         "interval": 1,
         "format": "CPU:{usage}%"
     },
+
     "memory": {
-    "interval": 1,
-    "format": "RAM:{used:0.1f}G",
-    "tooltip-format": "Used: {used:0.1f} GB\nAvailable: {avail:0.1f} GB\nTotal: {total:0.1f} GB"
-},
+        "interval": 1,
+        "format": "RAM:{used:0.1f}G",
+        "tooltip-format": "Used: {used:0.1f} GB\nAvailable: {avail:0.1f} GB\nTotal: {total:0.1f} GB"
+    },
 
     "battery": {
         "bat": "BAT1",
         "interval": 60,
         "format": "BATT:{capacity}%"
     },
+
     "custom/wifi": {
-    "exec": "~/.config/waybar/scripts/wifi.sh",
-    "interval": 5,
-    "return-type": "json",
-    "on-click": "~/.config/waybar/scripts/wifi-menu.sh"
-}}
+        "exec": "~/.config/waybar/scripts/wifi.sh",
+        "interval": 5,
+        "return-type": "json",
+        "on-click": "~/.config/waybar/scripts/wifi-menu.sh"
+    }
+}

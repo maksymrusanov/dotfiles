@@ -1,44 +1,63 @@
 * {
-    font-family: "JetBrains Mono";
-    font-size: 13px;
+  font-family: "JetBrains Mono";
+  font-size: 13px;
 }
 
 window#waybar {
-    background: #000000;
-    color: #ff0000;
+  background: #000000;
+  color: #ff0000;
 }
 
 #workspaces button {
-    color: #ff0000;
-    background: #000000;
+  color: #ff0000;
+  background: #000000;
 }
 
 #workspaces button.focused {
-    background: #ff0000;
-    color: #000000;
+  background: #ff0000;
+  color: #000000;
 }
+
 #clock,
 #pulseaudio,
 #cpu,
 #memory,
 #disk,
 #battery {
-    padding: 0 5px;
-    color: #ff0000;
+  padding: 0 5px;
+  color: #ff0000;
 }
 * {
-    font-family: "JetBrainsMono Nerd Font";
-    font-size: 14px;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 14px;
 }
 tooltip {
-    background: #101018;
-    border-radius: 12px;
-    padding: 10px;
-    border: none;
+  background: #101018;
+  border-radius: 12px;
+  padding: 10px;
+  border: none;
 }
 
 tooltip label {
-    color: #ffffff;
-    font-family: "JetBrainsMono Nerd Font";
-    font-size: 14px;
+  color: #ffffff;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 14px;
+}
+/* ─────────────────────────────────────────
+ * Module separators
+ * ───────────────────────────────────────── */
+#language,
+#pulseaudio,
+#cpu,
+#memory,
+#custom-disk,
+#battery {
+  border-right: 1px solid #ff0000;
+  padding: 0 4px;
+  margin: 2px 0;
+}
+
+#custom-wifi {
+  padding: 0 4px;
+  margin: 0;
 }

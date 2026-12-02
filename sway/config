@@ -194,7 +194,6 @@ bindsym Ctrl+Mod1+p exec sh -c 'grim -g "$(slurp)" - | wl-copy --type image/png'
 # ============================================
 # Wallpaper
 # ============================================
-
 output * bg ~/.config/sway/yandare.jpg fill
 
 # ============================================
@@ -208,8 +207,8 @@ exec nm-applet
 exec mako
 exec swayidle
 
-exec_always waybar
 
+exec_always --no-startup-id sh -c 'pkill -x waybar; waybar'
 
 # ============================================
 # System
