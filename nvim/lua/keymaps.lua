@@ -2,14 +2,37 @@
 -- Keymaps
 -- ─────────────────────────────────────────────
 local map = vim.keymap.set
-
 -- ─────────────────────────────────────────────
 -- Formatting
 -- ─────────────────────────────────────────────
 map("n", "=ap", "ma=ap'a", {
 	desc = "Format paragraph",
 })
-
+map("n", "<leader>f", function()
+	vim.lsp.buf.format({ async = false })
+end, {
+	desc = "Format buffer",
+})
+map("n", "<leader>cw", function()
+	vim.cmd([[silent! g/^\s*$/d _]])
+end, {
+	desc = "Remove empty lines",
+})
+map("n", "<leader>cf", function()
+	local view = vim.fn.winsaveview()
+	local ft = vim.bo.filetype
+	if ft == "cpp" or ft == "c" or ft == "python" then
+		vim.cmd([[silent! g/^\s*$/d _]])
+	end
+	if ft == "python" then
+		vim.cmd("%!ruff format --stdin-filename % -")
+	else
+		vim.lsp.buf.format({ async = false })
+	end
+	vim.fn.winrestview(view)
+end, {
+	desc = "Clean and format code",
+})
 -- ─────────────────────────────────────────────
 -- Save + format
 -- ─────────────────────────────────────────────
@@ -30,7 +53,6 @@ map("n", "<C-u>", "<C-u>zz", {
 map("n", "<C-d>", "<C-d>zz", {
 	desc = "Half page down",
 })
-
 -- ─────────────────────────────────────────────
 -- Window navigation
 -- ─────────────────────────────────────────────
@@ -38,7 +60,6 @@ map("n", "<C-h>", "<C-w>h")
 map("n", "<C-j>", "<C-w>j")
 map("n", "<C-k>", "<C-w>k")
 map("n", "<C-l>", "<C-w>l")
-
 -- ─────────────────────────────────────────────
 -- Clipboard
 -- ─────────────────────────────────────────────
@@ -48,7 +69,6 @@ map("n", "Y", '"+yy', {
 map("v", "Y", '"+y', {
 	desc = "Copy selection",
 })
-
 -- ─────────────────────────────────────────────
 -- Disable arrows
 -- ─────────────────────────────────────────────
@@ -56,26 +76,22 @@ map("n", "<Up>", "<Nop>")
 map("n", "<Down>", "<Nop>")
 map("n", "<Left>", "<Nop>")
 map("n", "<Right>", "<Nop>")
-
 -- ─────────────────────────────────────────────
 -- Disable Ex mode
 -- ─────────────────────────────────────────────
 map("n", "Q", "<Nop>")
-
 -- ─────────────────────────────────────────────
 -- Search replace word
 -- ─────────────────────────────────────────────
 map("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], {
 	desc = "Replace word under cursor",
 })
-
 -- ─────────────────────────────────────────────
 -- Select all
 -- ─────────────────────────────────────────────
 map("n", "<leader>a", "ggVG", {
 	desc = "Select entire buffer",
 })
-
 -- ─────────────────────────────────────────────
 -- Delete without yank
 -- ─────────────────────────────────────────────
@@ -100,7 +116,6 @@ map("n", "<leader>ca", vim.lsp.buf.code_action, {
 map("n", "<leader>fs", vim.lsp.buf.document_symbol, {
 	desc = "Find document symbols",
 })
-
 -- diagnostics
 map("n", "<leader>e", vim.diagnostic.open_float, {
 	desc = "Show diagnostic",
@@ -111,7 +126,6 @@ map("n", "[d", vim.diagnostic.goto_prev, {
 map("n", "]d", vim.diagnostic.goto_next, {
 	desc = "Next diagnostic",
 })
-
 -- ─────────────────────────────────────────────
 -- Plugins
 -- ─────────────────────────────────────────────
@@ -137,14 +151,12 @@ map("n", "<leader>xx", "<cmd>Trouble diagnostics toggle<CR>", {
 map("n", "<leader>ut", "<cmd>UndotreeToggle<CR>", {
 	desc = "Undo tree",
 })
-
 -- ─────────────────────────────────────────────
 -- Terminal mode
 -- ─────────────────────────────────────────────
 map("t", "<Esc>", [[<C-\><C-n>]], {
 	desc = "Exit terminal mode",
 })
-
 -- ─────────────────────────────────────────────
 -- Cleanup
 -- ─────────────────────────────────────────────
@@ -159,15 +171,12 @@ end, {
 vim.keymap.set("n", "<leader>ff", "<cmd>FzfLua files<CR>", {
 	desc = "Find files",
 })
-
 vim.keymap.set("n", "<leader>fg", "<cmd>FzfLua live_grep<CR>", {
 	desc = "Find text",
 })
-
 vim.keymap.set("n", "<leader>fb", "<cmd>FzfLua buffers<CR>", {
 	desc = "Find buffers",
 })
-
 vim.keymap.set("n", "<leader>fh", "<cmd>FzfLua helptags<CR>", {
 	desc = "Find help",
 })
