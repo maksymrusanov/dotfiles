@@ -21,7 +21,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
 
 vim.pack.add({
 	-- dependencies
-      "https://github.com/vyfor/cord.nvim",
+	"https://github.com/vyfor/cord.nvim",
 	"https://github.com/nvim-lua/plenary.nvim",
 	"https://github.com/MunifTanjim/nui.nvim",
 	"https://github.com/nvim-tree/nvim-web-devicons",
@@ -462,6 +462,9 @@ require("colorizer").setup({
 
 vim.g.fff = {
 	lazy_sync = true,
+	layout = {
+		min_list_height = 3,
+	},
 }
 
 -- ─────────────────────────────────────────────

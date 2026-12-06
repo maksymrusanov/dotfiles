@@ -1,4 +1,9 @@
 # ========================
+# Environment
+# ========================
+. "$HOME/.local/bin/env"
+
+# ========================
 # Oh My Zsh
 # ========================
 export ZSH="$HOME/.oh-my-zsh"
@@ -39,28 +44,16 @@ cpp_run() {
 if command -v uv >/dev/null 2>&1; then
   eval "$(uv generate-shell-completion zsh)"
 fi
-# ========================
-# tmux safe autostart
-# ========================
 
-# Automatically attach to the same tmux session
-if command -v tmux >/dev/null && [[ -z "$TMUX" && -t 0 && -z "$SSH_CONNECTION" ]]; then
-  tmux new-session -A -s main
-fi
-
-# ========================
-# Environment
-# ========================
-. "$HOME/.local/bin/env"
 export PATH="$PATH:/opt/nvim-linux-x86_64/bin"
-export PATH="/usr/bin:$PATH"
 export GZ_CONFIG_PATH="/usr/share/gz"
 # ========================
 # ROS2
 # ========================
 source /opt/ros/jazzy/setup.zsh
 export PATH="$HOME/go/bin:$PATH"
-export PATH="$HOME/.platformio-venv/bin:$PATH"
+alias pio="$HOME/.platformio-venv/bin/pio"
+alias platformio="$HOME/.platformio-venv/bin/platformio"
 # ==========================================
 # PlatformIO — ESP32 / Arduino
 # ==========================================
@@ -214,3 +207,9 @@ EOF
             ;;
     esac
 }
+# ========================
+# tmux autostart
+# ========================
+if command -v tmux >/dev/null && [[ -z "$TMUX" && -t 0 && -z "$SSH_CONNECTION" ]]; then
+    tmux new-session -A -s main
+fi
