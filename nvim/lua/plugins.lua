@@ -73,7 +73,6 @@ vim.pack.add({
 	-- misc
 	"https://github.com/kylechui/nvim-surround",
 	"https://github.com/rachartier/tiny-code-action.nvim",
-	"https://github.com/nvim-telescope/telescope.nvim",
 	"https://github.com/ibhagwan/fzf-lua",
 	"https://github.com/mbbill/undotree",
 	"https://github.com/HiPhish/rainbow-delimiters.nvim",
@@ -203,33 +202,6 @@ vim.api.nvim_set_hl(0, "LineNr", {
 	bg = "none",
 })
 
--- ─────────────────────────────────────────────
--- Neo-tree
--- ─────────────────────────────────────────────
-require("neo-tree").setup({
-	window = {
-		position = "right",
-		mappings = {
-			["<BS>"] = "close_node",
-		},
-	},
-
-	filesystem = {
-		bind_to_cwd = true,
-		cwd_target = {
-			sidebar = "tab",
-			current = "window",
-		},
-
-		filtered_items = {
-			hide_dotfiles = false,
-		},
-
-		follow_current_file = {
-			enabled = true,
-		},
-	},
-})
 -- ─────────────────────────────────────────────
 -- Autopairs
 -- ─────────────────────────────────────────────
@@ -462,6 +434,7 @@ require("colorizer").setup({
 
 vim.g.fff = {
 	lazy_sync = true,
+	base_path = vim.fn.expand("~"),
 	layout = {
 		min_list_height = 3,
 	},
@@ -470,17 +443,18 @@ vim.g.fff = {
 -- ─────────────────────────────────────────────
 -- Toggle terminal
 -- ─────────────────────────────────────────────
-
 require("toggleterm").setup({
-
 	direction = "float",
-
 	start_in_insert = true,
-
 	persist_mode = true,
-
 	float_opts = {
 		border = "rounded",
+		width = function()
+			return math.floor(vim.o.columns * 0.6)
+		end, -- 60% ширины
+		height = function()
+			return math.floor(vim.o.lines * 0.5)
+		end, -- 50% высоты
 	},
 })
 
@@ -677,10 +651,6 @@ require("snacks").setup({
 vim.g.undotree_WindowLayout = 2
 
 vim.g.undotree_DiffpanelHeight = 8
-
-vim.keymap.set("n", "<leader>ut", "<cmd>UndotreeToggle<CR>", {
-	desc = "UndoTree",
-})
 
 -- ─────────────────────────────────────────────
 -- Rainbow delimiters

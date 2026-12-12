@@ -8,11 +8,12 @@ local map = vim.keymap.set
 map("n", "=ap", "ma=ap'a", {
 	desc = "Format paragraph",
 })
-map("n", "<leader>f", function()
+map("n", "<leader>fm", function()
 	vim.lsp.buf.format({ async = false })
 end, {
 	desc = "Format buffer",
 })
+
 map("n", "<leader>cw", function()
 	vim.cmd([[silent! g/^\s*$/d _]])
 end, {
@@ -101,30 +102,13 @@ map({ "n", "v" }, "<leader>d", [["_d]], {
 -- ─────────────────────────────────────────────
 -- LSP
 -- ─────────────────────────────────────────────
-map("n", "<leader>gd", vim.lsp.buf.definition, {
-	desc = "Go to definition",
-})
-map("n", "<leader>gr", vim.lsp.buf.references, {
-	desc = "References",
-})
-map("n", "<leader>rn", vim.lsp.buf.rename, {
-	desc = "Rename symbol",
-})
-map("n", "<leader>ca", vim.lsp.buf.code_action, {
-	desc = "Code action",
-})
+-- gd, gr, K, <leader>rn, <leader>ca, [d, ]d are set per-buffer in lua/lsp.lua
 map("n", "<leader>fs", vim.lsp.buf.document_symbol, {
 	desc = "Find document symbols",
 })
 -- diagnostics
 map("n", "<leader>e", vim.diagnostic.open_float, {
 	desc = "Show diagnostic",
-})
-map("n", "[d", vim.diagnostic.goto_prev, {
-	desc = "Previous diagnostic",
-})
-map("n", "]d", vim.diagnostic.goto_next, {
-	desc = "Next diagnostic",
 })
 -- ─────────────────────────────────────────────
 -- Plugins
@@ -158,22 +142,12 @@ map("t", "<Esc>", [[<C-\><C-n>]], {
 	desc = "Exit terminal mode",
 })
 -- ─────────────────────────────────────────────
--- Cleanup
+-- Finder keymaps (fff + fzf-lua)
 -- ─────────────────────────────────────────────
-map("n", "<leader>cw", function()
-	vim.cmd([[g/^\s*$/d]])
-end, {
-	desc = "Remove empty lines",
-})
--- ─────────────────────────────────────────────
--- FZF-Lua Keymaps
--- ─────────────────────────────────────────────
-vim.keymap.set("n", "<leader>ff", "<cmd>FzfLua files<CR>", {
-	desc = "Find files",
-})
-vim.keymap.set("n", "<leader>fg", "<cmd>FzfLua live_grep<CR>", {
-	desc = "Find text",
-})
+vim.keymap.set("n", "<leader>ff", function()
+	require("fff").find_files_in_dir(vim.fn.expand("~"))
+end, { desc = "Find files in home" })
+
 vim.keymap.set("n", "<leader>fb", "<cmd>FzfLua buffers<CR>", {
 	desc = "Find buffers",
 })
