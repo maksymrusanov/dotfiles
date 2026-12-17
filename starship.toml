@@ -1,13 +1,20 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
+# Glyphs are written as \u codes so they survive copy-paste.
+# They need a Nerd Font in your terminal.
+#    = left rounded cap     = right rounded cap
+#    = right arrow          = git branch
+#   \U000f033e = lock
+
 format = """
-[](red)\
+$python\
+[](fg:red)\
 $directory\
-[](fg:red bg:black)\
+[](fg:red bg:black)\
 $git_branch\
 $git_status\
 $git_state\
-[](fg:black)\
+[](fg:black)\
 $line_break\
 $character"""
 
@@ -22,21 +29,16 @@ black = "#1a1a1a"
 gray = "#5c5c5c"
 light = "#e6e6e6"
 
-[os]
-disabled = false
-style = "bg:red fg:black"
-format = "[$symbol]($style)"
-
 [directory]
 style = "bold bg:red fg:black"
-read_only = " 󰌾"
+read_only = " \U000f033e"
 read_only_style = "bg:red fg:black"
 truncation_length = 0
 truncate_to_repo = false
 format = "[$path]($style)[$read_only]($read_only_style)[ ](bg:red)"
 
 [git_branch]
-symbol = " "
+symbol = "GIT:"
 style = "bold bg:black fg:bright_red"
 format = "[ $symbol$branch ]($style)"
 
@@ -58,11 +60,17 @@ deleted = "✘${count}"
 style = "bg:black fg:bright_red"
 format = '[\($state( $progress_current/$progress_total)\) ]($style)'
 
+# Shown only while a virtualenv is active
+[python]
+format = "[\ue0b6](fg:dark_red)[ venv $version ](bold bg:dark_red fg:light)[\ue0b4](fg:dark_red) "
+version_format = "${raw}"
+detect_extensions = []
+detect_files = []
+detect_folders = []
 
 [cmd_duration]
 disabled = true
 
 [character]
 success_symbol = "[❯](bold bright_red)"
-error_symbol = "[✘](bold bright_red)"
 vimcmd_symbol = "[❮](bold red)"

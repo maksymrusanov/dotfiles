@@ -135,7 +135,7 @@ local servers = {
 
 	-- Docker
 	dockerls = {},
-	docker_compose_language_service = { "yaml" },
+	docker_compose_language_service = {},
 }
 
 -- ─────────────────────────────────────────────

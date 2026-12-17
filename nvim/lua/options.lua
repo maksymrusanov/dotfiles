@@ -38,3 +38,23 @@ vim.opt.undodir = undo_dir
 
 -- Mason binaries
 vim.env.PATH = vim.fn.stdpath("data") .. "/mason/bin:" .. vim.env.PATH
+
+-- Disable unused remote-plugin providers
+vim.g.loaded_node_provider = 0
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_ruby_provider = 0
+
+-- Docker Compose files get their own filetype so docker_compose_language_service attaches
+vim.filetype.add({
+	filename = {
+		["docker-compose.yml"] = "yaml.docker-compose",
+		["docker-compose.yaml"] = "yaml.docker-compose",
+		["compose.yml"] = "yaml.docker-compose",
+		["compose.yaml"] = "yaml.docker-compose",
+	},
+	pattern = {
+		["docker%-compose%..+%.ya?ml"] = "yaml.docker-compose",
+		["compose%..+%.ya?ml"] = "yaml.docker-compose",
+	},
+})

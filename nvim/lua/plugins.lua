@@ -12,7 +12,8 @@ vim.api.nvim_create_autocmd("PackChanged", {
 			return
 		end
 		if name == "blink.cmp" then
-			require("blink.cmp").build()
+			-- build() is async; wait so the library is in place even if nvim exits right after updating
+			require("blink.cmp").build():wait(300000)
 		elseif name == "fff.nvim" then
 			require("fff.download").download_or_build_binary()
 		end
@@ -492,7 +493,11 @@ vim.keymap.set({ "n", "i", "x" }, "<C-Up>", "<Cmd>MultipleCursorsAddUp<CR>", {
 -- Markdown
 -- ─────────────────────────────────────────────
 
-require("render-markdown").setup({})
+require("render-markdown").setup({
+	latex = {
+		enabled = false,
+	},
+})
 
 -- ─────────────────────────────────────────────
 -- LSP signature
