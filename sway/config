@@ -58,7 +58,8 @@ bindsym $mod+Return exec $term
 # ============================================
 # Applications
 # ============================================
-bindsym $alt+f exec nautilus
+
+bindsym $alt+f exec ghostty -e yazi ~
 bindsym $alt+t exec telegram-desktop
 bindsym $alt+s exec firefox
 # ============================================
