@@ -1,13 +1,10 @@
 -- ─────────────────────────────────────────────
 -- LSP setup (Neovim 0.11+)
 -- ─────────────────────────────────────────────
-
 local capabilities = require("blink.cmp").get_lsp_capabilities()
-
 -- ─────────────────────────────────────────────
 -- Keymaps
 -- ─────────────────────────────────────────────
-
 local on_attach = function(_, bufnr)
 	-- Signature Help
 	vim.keymap.set("i", "<C-k>", vim.lsp.buf.signature_help, {
@@ -22,38 +19,18 @@ local on_attach = function(_, bufnr)
 			silent = true,
 		})
 	end
-
 	-- Navigation
 	map("gd", vim.lsp.buf.definition, "Go to definition")
 	map("gr", vim.lsp.buf.references, "References")
 	map("K", vim.lsp.buf.hover, "Hover")
-
 	-- Actions
 	map("<leader>rn", vim.lsp.buf.rename, "Rename")
 	map("<leader>ca", vim.lsp.buf.code_action, "Code action")
-
-	-- Diagnostics (Neovim 0.11+)
-	map("[d", function()
-		vim.diagnostic.jump({
-			count = -1,
-			float = true,
-		})
-	end, "Previous diagnostic")
-
-	map("]d", function()
-		vim.diagnostic.jump({
-			count = 1,
-			float = true,
-		})
-	end, "Next diagnostic")
 end
-
 -- ─────────────────────────────────────────────
 -- LSP Servers
 -- ─────────────────────────────────────────────
-
 local servers = {
-
 	-- Python
 	pyright = {
 		settings = {
@@ -66,9 +43,7 @@ local servers = {
 			},
 		},
 	},
-
 	ruff = {},
-
 	-- Lua
 	lua_ls = {
 		settings = {
@@ -76,14 +51,12 @@ local servers = {
 				diagnostics = {
 					globals = { "vim" },
 				},
-
 				workspace = {
 					checkThirdParty = false,
 				},
 			},
 		},
 	},
-
 	-- C / C++ / ROS 2 / PlatformIO / ESP32
 	clangd = {
 		cmd = {
@@ -94,7 +67,6 @@ local servers = {
 			"--header-insertion=iwyu",
 			"--query-driver=/usr/bin/g++,/usr/bin/gcc,/home/max/.platformio/packages/**/bin/*g++,/home/max/.platformio/packages/**/bin/*gcc",
 		},
-
 		filetypes = {
 			"c",
 			"cpp",
@@ -102,7 +74,6 @@ local servers = {
 			"objcpp",
 			"cuda",
 		},
-
 		root_markers = {
 			"compile_commands.json",
 			"platformio.ini",
@@ -117,31 +88,48 @@ local servers = {
 		cmd = {
 			"rust-analyzer",
 		},
-
 		filetypes = {
 			"rust",
 		},
-
 		root_markers = {
 			"Cargo.toml",
 			"rust-project.json",
 		},
 	},
-
 	-- Web
 	cssls = {},
 	html = {},
 	emmet_ls = {},
-
 	-- Docker
 	dockerls = {},
 	docker_compose_language_service = {},
+	-- XML (ROS 2 launch files, package.xml, URDF/xacro)
+	lemminx = {
+		settings = {
+			xml = {
+				format = {
+					enabled = true,
+					splitAttributes = "preserve",
+					maxLineWidth = 120,
+				},
+				validation = {
+					noGrammar = "hint", -- don't warn on files with no XSD/DTD
+				},
+			},
+		},
+	},
 }
-
+vim.filetype.add({
+	extension = {
+		launch = "xml",
+		urdf = "xml",
+		xacro = "xml",
+		sdf = "xml",
+	},
+})
 -- ─────────────────────────────────────────────
 -- Configure LSP
 -- ─────────────────────────────────────────────
-
 for server, config in pairs(servers) do
 	vim.lsp.config(
 		server,
@@ -150,22 +138,5 @@ for server, config in pairs(servers) do
 			on_attach = on_attach,
 		})
 	)
-
 	vim.lsp.enable(server)
 end
--- ─────────────────────────────────────────────
--- Diagnostics
--- ─────────────────────────────────────────────
-
-vim.diagnostic.config({
-	virtual_text = true,
-	signs = true,
-	underline = true,
-	update_in_insert = false,
-	severity_sort = true,
-
-	float = {
-		border = "rounded",
-		source = true,
-	},
-})

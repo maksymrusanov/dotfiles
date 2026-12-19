@@ -279,6 +279,7 @@ require("mason-lspconfig").setup({
 		"dockerls",
 		"docker_compose_language_service",
 		"rust_analyzer",
+		"lemminx",
 	},
 })
 

@@ -106,10 +106,19 @@ map({ "n", "v" }, "<leader>d", [["_d]], {
 map("n", "<leader>fs", vim.lsp.buf.document_symbol, {
 	desc = "Find document symbols",
 })
+
 -- diagnostics
-map("n", "<leader>e", vim.diagnostic.open_float, {
-	desc = "Show diagnostic",
-})
+local function diag_jump(count)
+	vim.diagnostic.jump({
+		count = count,
+		on_jump = function(_, buf)
+			vim.diagnostic.open_float({ bufnr = buf, scope = "cursor", focus = false })
+		end,
+	})
+end
+
+vim.keymap.set("n", "[d", function() diag_jump(-1) end, { desc = "Previous diagnostic" })
+vim.keymap.set("n", "]d", function() diag_jump(1) end, { desc = "Next diagnostic" })
 -- ─────────────────────────────────────────────
 -- Plugins
 -- ─────────────────────────────────────────────
