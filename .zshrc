@@ -23,6 +23,8 @@ PROMPT='%F{white}%~%f $(git_prompt_info)
 # Editor
 # ========================
 export EDITOR="nvim"
+alias tailscale="sudo systemctl start tailscaled && sudo tailscale up"
+
 alias vi="nvim"
 alias vim="nvim"
 # ========================

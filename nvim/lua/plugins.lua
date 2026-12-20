@@ -47,6 +47,7 @@ vim.pack.add({
 	"https://github.com/williamboman/mason.nvim",
 	"https://github.com/williamboman/mason-lspconfig.nvim",
 	"https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim",
+	"https://github.com/windwp/nvim-ts-autotag",
 
 	-- syntax
 	"https://github.com/nvim-treesitter/nvim-treesitter",
@@ -269,6 +270,7 @@ require("mason").setup({
 	},
 })
 
+require("nvim-ts-autotag").setup()
 require("mason-lspconfig").setup({
 	ensure_installed = {
 		"lua_ls",

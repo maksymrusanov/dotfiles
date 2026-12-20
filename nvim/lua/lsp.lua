@@ -99,7 +99,9 @@ local servers = {
 	-- Web
 	cssls = {},
 	html = {},
-	emmet_ls = {},
+	emmet_ls = {
+		filetypes = { "html", "css", "scss", "javascriptreact", "typescriptreact", "xml" },
+	},
 	-- Docker
 	dockerls = {},
 	docker_compose_language_service = {},
@@ -113,12 +115,19 @@ local servers = {
 					maxLineWidth = 120,
 				},
 				validation = {
-					noGrammar = "hint", -- don't warn on files with no XSD/DTD
+					noGrammar = "hint",
+				},
+				fileAssociations = {
+					{
+						pattern = "**/*.urdf",
+						systemId = "https://raw.githubusercontent.com/ros/urdfdom/master/xsd/urdf.xsd",
+					},
 				},
 			},
 		},
 	},
 }
+
 vim.filetype.add({
 	extension = {
 		launch = "xml",
