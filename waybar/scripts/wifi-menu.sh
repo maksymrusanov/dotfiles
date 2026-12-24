@@ -11,7 +11,7 @@ saved=$(nmcli -t -f NAME connection show | grep -Fx "$ssid")
 if [ -n "$saved" ]; then
     nmcli connection up "$ssid"
 else
-    password=$(printf "" | wofi --dmenu --password -p "Password:")
+    password=$(zenity --password --title="Пароль Wi-Fi: $ssid")
     [ -z "$password" ] && exit
     nmcli dev wifi connect "$ssid" password "$password"
 fi
