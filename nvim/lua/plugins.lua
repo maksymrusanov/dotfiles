@@ -31,6 +31,7 @@ vim.pack.add({
 	-- UI
 	"https://github.com/nvim-neo-tree/neo-tree.nvim",
 	"https://github.com/nvim-lualine/lualine.nvim",
+	"https://github.com/akinsho/bufferline.nvim",
 	"https://github.com/folke/snacks.nvim",
 	"https://github.com/folke/trouble.nvim",
 
@@ -167,6 +168,7 @@ require("neo-tree").setup({
 	},
 
 	filesystem = {
+		hijack_netrw_behavior = "disabled",
 		bind_to_cwd = true,
 		cwd_target = {
 			sidebar = "tab",
@@ -701,4 +703,55 @@ vim.api.nvim_set_hl(0, "CursorLine", {
 vim.api.nvim_set_hl(0, "CursorLineNr", {
 	fg = "#ffffff",
 	bold = true,
+})
+
+-- ─────────────────────────────────────────────
+-- Bufferline (file tabs)
+-- ─────────────────────────────────────────────
+local active_tab = { fg = colors.bg, bg = colors.red, bold = true, italic = false }
+
+require("bufferline").setup({
+	options = {
+		diagnostics = "nvim_lsp",
+		-- Compact tabs: only as wide as the file name needs
+		tab_size = 1,
+		show_buffer_close_icons = false,
+		show_close_icon = false,
+		indicator = { style = "none" },
+		-- Do not show folders as tabs (e.g. after `nvim .`)
+		custom_filter = function(buf)
+			return vim.fn.isdirectory(vim.api.nvim_buf_get_name(buf)) == 0
+		end,
+		offsets = {
+			{ filetype = "neo-tree", text = "Files", separator = true },
+		},
+	},
+	-- Active tab: same color as the active window bar
+	highlights = {
+		buffer_selected = active_tab,
+		numbers_selected = active_tab,
+		close_button_selected = active_tab,
+		modified_selected = active_tab,
+		duplicate_selected = active_tab,
+		error_selected = active_tab,
+		error_diagnostic_selected = active_tab,
+		warning_selected = active_tab,
+		warning_diagnostic_selected = active_tab,
+		info_selected = active_tab,
+		info_diagnostic_selected = active_tab,
+		hint_selected = active_tab,
+		hint_diagnostic_selected = active_tab,
+		diagnostic_selected = active_tab,
+		indicator_selected = { fg = colors.red, bg = colors.red },
+	},
+})
+
+-- Highlight the cursor line only in the active file window
+vim.api.nvim_create_autocmd("WinLeave", {
+	group = active_window,
+	callback = function()
+		if vim.bo.buftype == "" and vim.api.nvim_win_get_config(0).relative == "" then
+			vim.wo.cursorline = false
+		end
+	end,
 })

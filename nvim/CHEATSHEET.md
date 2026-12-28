@@ -12,7 +12,7 @@ Leader = `Space`. Modes: **n** normal, **i** insert, **v** visual, **t** termina
 | `<leader>fb` | n | Buffers (fzf-lua) |
 | `<leader>fh` | n | Help tags (fzf-lua) |
 | `<leader>fs` | n | Document symbols (LSP) |
-| `<C-t>` | n | Toggle Neo-tree (opens on the right) |
+| `<C-t>` | n | Toggle Neo-tree in the cwd (opens on the right) |
 | `Esc` | fzf window | Hide fzf-lua |
 
 ## Editing

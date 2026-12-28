@@ -122,8 +122,10 @@ vim.keymap.set("n", "]d", function() diag_jump(1) end, { desc = "Next diagnostic
 -- ─────────────────────────────────────────────
 -- Plugins
 -- ─────────────────────────────────────────────
-map("n", "<C-t>", "<cmd>Neotree toggle<CR>", {
-	desc = "Toggle Neo-tree",
+map("n", "<C-t>", function()
+	require("neo-tree.command").execute({ toggle = true, dir = vim.fn.getcwd() })
+end, {
+	desc = "Toggle Neo-tree (cwd)",
 })
 map("n", "<leader><leader>", function()
 	require("fff").find_files()
@@ -163,3 +165,13 @@ vim.keymap.set("n", "<leader>fb", "<cmd>FzfLua buffers<CR>", {
 vim.keymap.set("n", "<leader>fh", "<cmd>FzfLua helptags<CR>", {
 	desc = "Find help",
 })
+
+-- File tabs (bufferline)
+map("n", "<S-l>", "<cmd>BufferLineCycleNext<CR>", { desc = "Next file" })
+map("n", "<S-h>", "<cmd>BufferLineCyclePrev<CR>", { desc = "Previous file" })
+map("n", "<leader>q", function()
+	require("snacks").bufdelete()
+end, { desc = "Close active tab" })
+map("n", "<leader>bd", function()
+	require("snacks").bufdelete()
+end, { desc = "Close file" })

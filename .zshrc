@@ -25,8 +25,8 @@ PROMPT='%F{white}%~%f $(git_prompt_info)
 export EDITOR="nvim"
 alias tailscale="sudo systemctl start tailscaled && sudo tailscale up"
 
-alias vi="nvim"
-alias vim="nvim"
+alias vi="nvim ."
+alias vim="nvim ."
 # ========================
 # Python / venv
 # ========================
@@ -53,6 +53,7 @@ export GZ_CONFIG_PATH="/usr/share/gz"
 # ROS2
 # ========================
 source /opt/ros/lyrical/setup.zsh
+
 export PATH="$HOME/go/bin:$PATH"
 alias pio="$HOME/.platformio-venv/bin/pio"
 alias platformio="$HOME/.platformio-venv/bin/platformio"
