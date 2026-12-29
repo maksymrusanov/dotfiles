@@ -44,11 +44,11 @@ format = "[$symbol]($style)(bg:black fg:red):[$branch]($style)"
 
 [git_status]
 style = "bg:black fg:light"
-format = "([\ue0b1](bg:black fg:red)[ $all_status$ahead_behind ]($style))"
+format = "([\ue0b1](bg:black fg:red)[$all_status$ahead_behind]($style))"
 conflicted = "="
 ahead = "⇡${count}"
 behind = "⇣${count}"
-diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+diverged = "⇕⇡${ahead_count} ⇣${behind_count}"
 untracked = " -${count}"
 stashed = "≡"
 modified = "?${count}"
@@ -58,7 +58,7 @@ deleted = "d${count}"
 
 [git_state]
 style = "bg:black fg:bright_red"
-format = '[\($state( $progress_current/$progress_total)\) ]($style)'
+format = '[\($state($progress_current/$progress_total)\)]($style)'
 
 # Shown only while a virtualenv is active
 [python]
