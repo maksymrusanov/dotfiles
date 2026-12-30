@@ -10,7 +10,8 @@ plus Neovim, terminals, shell and bar configs, and scripts to back up / restore 
 | `sway/` | Sway config, wallpapers, `layout.sh` (keyboard layout indicator: GB / RU) |
 | `waybar/` | Waybar config + `style.css`; `scripts/` — Wi-Fi status/menu (nmcli + wofi), disk usage |
 | `wofi/` | App launcher for sway (`$mod+d`) |
-| `i3/`, `i3status/` | i3 config and status bar (X11 setup) |
+| `i3/`, `i3status/` | i3 config and status bar (X11 setup); `i3/scripts/` — bar wrapper with keyboard layout and Wi-Fi status/menu (nmcli + rofi) |
+| `i3_arch_setup.bash` | Installs packages and configs for the i3 setup on Arch Linux |
 | `rofi/` | App launcher for i3 |
 | `picom.conf` | Compositor for i3 |
 | `ghostty/`, `kitty/` | Terminals (ghostty is the default `$term` in sway) |
@@ -39,6 +40,9 @@ cp .zshrc .tmux.conf .Xresources ~/
 
 chmod +x ~/.config/waybar/scripts/*.sh ~/.config/sway/layout.sh
 ```
+
+On Arch Linux the whole i3 setup is installed with `./i3_arch_setup.bash`
+(existing configs are kept as `*.bak.<date>`).
 
 Packages, fonts and tools not available via apt (Neovim 0.12, starship, uv, LSP servers, …)
 are listed in [backup/INSTALL.md](backup/INSTALL.md).
